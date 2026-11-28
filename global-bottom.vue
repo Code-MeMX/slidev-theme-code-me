@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useNav } from '@slidev/client'
 import { useWheelNavigation } from './setup/wheel'
 
-const { currentPage, total, currentSlideRoute } = useNav()
+const { currentPage, total, currentSlideRoute, isPrintMode } = useNav()
 useWheelNavigation()
 
 const fm = computed(() => (currentSlideRoute.value?.meta?.slide as any)?.frontmatter ?? {})
@@ -54,7 +54,7 @@ const modeTag = computed(() => fm.value.mode || 'MODE: AXOLOTL')
       </div>
     </div>
 
-    <div class="cm-progress-track" role="progressbar" :aria-valuenow="currentPage" :aria-valuemax="total">
+    <div v-if="!isPrintMode" class="cm-progress-track" role="progressbar" :aria-valuenow="currentPage" :aria-valuemax="total">
       <div class="cm-progress-fill" :style="{ width: `${progressPercent}%` }" />
     </div>
   </footer>

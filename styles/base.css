@@ -314,3 +314,36 @@ body,
   max-height: 220px;
   height: auto !important;
 }
+
+/* Print / PDF Export Mode (Chromium Skia renders blurred box-shadows as solid rectangles) */
+html.print .cm-progress-track {
+  display: none !important;
+}
+
+html.print .cm-progress-fill,
+html.print .cm-cmd-btn,
+html.print .cm-ide-win,
+html.print .cm-ide-window,
+html.print .cm-quote-card,
+html.print .cm-metric,
+html.print .slidev-layout pre.slidev-code,
+html.print .slidev-layout .slidev-code-wrapper pre {
+  box-shadow: none !important;
+}
+
+@media print {
+  .cm-progress-track {
+    display: none !important;
+  }
+
+  .cm-progress-fill,
+  .cm-cmd-btn,
+  .cm-ide-win,
+  .cm-ide-window,
+  .cm-quote-card,
+  .cm-metric,
+  .slidev-layout pre.slidev-code,
+  .slidev-layout .slidev-code-wrapper pre {
+    box-shadow: none !important;
+  }
+}
