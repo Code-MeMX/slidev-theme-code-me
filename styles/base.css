@@ -644,20 +644,69 @@ body,
   height: auto !important;
 }
 
-/* Print / PDF Export Mode (Chromium Skia renders blurred box-shadows as solid rectangles) */
+/* ==========================================================================
+   Print / PDF Export Mode (@media print & Slidev html.print)
+   ========================================================================== */
 html.print .cm-progress-track {
   display: none !important;
 }
 
-html.print .cm-progress-fill,
+/* Unify CTA buttons (primary, ghost, pink, cyan, green) to clean outline style */
 html.print .cm-cmd-btn,
+html.print .cm-cmd-btn--primary,
+html.print .cm-cmd-btn--ghost,
+html.print .cm-cmd-btn--pink,
+html.print .cm-cmd-btn--cyan,
+html.print .cm-cmd-btn--green {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--cm-accent) !important;
+  border: 1px solid var(--cm-accent-border) !important;
+  box-shadow: none !important;
+  transition: none !important;
+  filter: none !important;
+  padding: 0.6rem 1.15rem !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+
+/* Strip shadows on cards, callouts, tables, buttons & code blocks */
+html.print .cm-progress-fill,
+html.print .cm-bento,
+html.print .cm-bento-white,
+html.print .cm-bento-dark,
+html.print .cm-quote-card,
+html.print .cm-callout-light,
 html.print .cm-ide-win,
 html.print .cm-ide-window,
-html.print .cm-quote-card,
 html.print .cm-metric,
+html.print .slidev-layout table,
 html.print .slidev-layout pre.slidev-code,
 html.print .slidev-layout .slidev-code-wrapper pre {
   box-shadow: none !important;
+}
+
+/* Strip glow filters */
+html.print .asset-glow-cyan,
+html.print .asset-glow-pink,
+html.print .asset-glow-green {
+  filter: none !important;
+}
+
+/* Prevent page breaks inside grids, tables, Bento cards & callouts */
+html.print .slidev-layout table,
+html.print .slidev-layout .grid,
+html.print .cm-bento,
+html.print .cm-bento-white,
+html.print .cm-bento-dark,
+html.print .cm-callout-light,
+html.print .cm-callout,
+html.print .cm-quote-card,
+html.print .cm-metric,
+html.print .cm-ide-win {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 @media print {
@@ -665,14 +714,61 @@ html.print .slidev-layout .slidev-code-wrapper pre {
     display: none !important;
   }
 
-  .cm-progress-fill,
+  /* Unify CTA buttons (primary, ghost, pink, cyan, green) to clean outline style */
   .cm-cmd-btn,
+  .cm-cmd-btn--primary,
+  .cm-cmd-btn--ghost,
+  .cm-cmd-btn--pink,
+  .cm-cmd-btn--cyan,
+  .cm-cmd-btn--green {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--cm-accent) !important;
+    border: 1px solid var(--cm-accent-border) !important;
+    box-shadow: none !important;
+    transition: none !important;
+    filter: none !important;
+    padding: 0.6rem 1.15rem !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  /* Strip shadows on cards, callouts, tables, buttons & code blocks */
+  .cm-progress-fill,
+  .cm-bento,
+  .cm-bento-white,
+  .cm-bento-dark,
+  .cm-quote-card,
+  .cm-callout-light,
   .cm-ide-win,
   .cm-ide-window,
-  .cm-quote-card,
   .cm-metric,
+  .slidev-layout table,
   .slidev-layout pre.slidev-code,
   .slidev-layout .slidev-code-wrapper pre {
     box-shadow: none !important;
+  }
+
+  /* Strip glow filters */
+  .asset-glow-cyan,
+  .asset-glow-pink,
+  .asset-glow-green {
+    filter: none !important;
+  }
+
+  /* Prevent page breaks inside grids, tables, Bento cards & callouts */
+  .slidev-layout table,
+  .slidev-layout .grid,
+  .cm-bento,
+  .cm-bento-white,
+  .cm-bento-dark,
+  .cm-callout-light,
+  .cm-callout,
+  .cm-quote-card,
+  .cm-metric,
+  .cm-ide-win {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

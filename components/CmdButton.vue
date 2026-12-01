@@ -100,4 +100,44 @@ withDefaults(defineProps<{
 .cm-cmd-btn--green:hover {
   filter: brightness(1.06);
 }
+
+:global(html.print) .cm-cmd-btn,
+:global(html.print) .cm-cmd-btn--primary,
+:global(html.print) .cm-cmd-btn--ghost,
+:global(html.print) .cm-cmd-btn--pink,
+:global(html.print) .cm-cmd-btn--cyan,
+:global(html.print) .cm-cmd-btn--green {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--cm-accent) !important;
+  border: 1px solid var(--cm-accent-border) !important;
+  box-shadow: none !important;
+  transition: none !important;
+  filter: none !important;
+  padding: 0.6rem 1.15rem !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+
+@media print {
+  .cm-cmd-btn,
+  .cm-cmd-btn--primary,
+  .cm-cmd-btn--ghost,
+  .cm-cmd-btn--pink,
+  .cm-cmd-btn--cyan,
+  .cm-cmd-btn--green {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--cm-accent) !important;
+    border: 1px solid var(--cm-accent-border) !important;
+    box-shadow: none !important;
+    transition: none !important;
+    filter: none !important;
+    padding: 0.6rem 1.15rem !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+  }
+}
 </style>
