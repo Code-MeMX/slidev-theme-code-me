@@ -2,14 +2,14 @@
 
 .slidev-layout :not(pre) > code {
   font-family: var(--cm-font-mono);
-  font-size: 0.92em;
+  font-size: 0.9em;
   font-weight: 600;
   font-variant-ligatures: contextual;
-  color: var(--cm-cyan-electrico);
-  background: rgba(0, 240, 255, 0.09);
-  border: 1px solid rgba(0, 240, 255, 0.22);
+  color: var(--cm-accent);
+  background: var(--cm-accent-soft);
+  border: 1px solid var(--cm-accent-border);
   border-radius: 4px;
-  padding: 0.1em 0.4em;
+  padding: 0.08em 0.38em;
 }
 
 .slidev-layout :not(pre) > code::before,
@@ -23,7 +23,7 @@
   font-family: var(--cm-font-mono);
   font-variant-ligatures: contextual;
   background-color: var(--cm-deep) !important;
-  border: 1px solid rgba(0, 240, 255, 0.22);
+  border: 1px solid var(--cm-accent-border);
   border-radius: 0.6rem;
   box-shadow:
     inset 0 1px 0 rgba(248, 250, 252, 0.06),
@@ -37,18 +37,18 @@
 
 /* Highlighted Code Lines */
 .slidev-code .line.highlighted {
-  background: rgba(0, 240, 255, 0.12);
-  border-left: 3px solid var(--cm-cyan-electrico);
+  background: var(--cm-accent-soft);
+  border-left: 3px solid var(--cm-accent);
 }
 
 /* Slidev Code Copy Button */
 .slidev-code-copy {
   color: var(--cm-text-secondary) !important;
   border: 1px solid var(--glass-border) !important;
-  background: rgba(15, 23, 42, 0.85) !important;
+  background: rgba(10, 15, 30, 0.85) !important;
 }
 
 .slidev-code-copy:hover {
-  color: var(--cm-cyan-electrico) !important;
-  border-color: var(--cm-cyan-electrico) !important;
+  color: var(--cm-accent) !important;
+  border-color: var(--cm-accent) !important;
 }

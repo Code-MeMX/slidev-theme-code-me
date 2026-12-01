@@ -1,4 +1,4 @@
-/* CODE ME Global Base Styles & Typographic Hierarchy */
+/* CODE ME Global Base Styles, Adaptive Modes & Reusable Utilities */
 
 html,
 body,
@@ -7,7 +7,7 @@ body,
 #slide-container,
 #slide-content,
 .slidev-page {
-  background-color: var(--cm-obsidiana);
+  background-color: var(--cm-dark-bg);
   color: var(--cm-text-body);
   font-family: var(--cm-font-secundaria);
   -webkit-font-smoothing: antialiased;
@@ -17,7 +17,7 @@ body,
 /* Fullscreen Edge-to-Edge Viewport (eliminates black letterbox bars in Play mode without breaking print/overview/presenter) */
 @media not print {
   html:not(.print) #page-root > #slide-container {
-    background: var(--cm-obsidiana) !important;
+    background: var(--cm-dark-bg) !important;
   }
 
   html:not(.print) #page-root > #slide-container > #slide-content {
@@ -27,22 +27,25 @@ body,
 }
 
 ::selection {
-  background: var(--cm-selection);
-  color: var(--cm-blanco-consola);
+  background: var(--cm-accent-soft);
+  color: var(--cm-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cm-cyan-electrico);
+  outline: 2px solid var(--cm-accent);
   outline-offset: 4px;
   border-radius: 2px;
 }
 
-/* Base Slide Container */
+/* ==========================================================================
+   Base Slide Container & Adaptive Modes (.cm-dark / .cm-light / .cm-accent-*)
+   ========================================================================== */
 .slidev-layout {
   position: relative;
   height: 100%;
   width: 100%;
-  color: var(--cm-text-body);
+  background-color: var(--cm-bg);
+  color: var(--cm-ink-body);
   font-family: var(--cm-font-secundaria);
   font-size: 1rem;
   line-height: 1.6;
@@ -50,7 +53,93 @@ body,
   z-index: 2;
 }
 
-/* Strict Heading Scale (Section 3 DESIGN.md) */
+.slidev-layout.cm-dark {
+  --cm-bg: var(--cm-dark-bg);
+  --cm-surface: var(--cm-dark-surface);
+  --cm-border-color: var(--cm-dark-border);
+  --cm-border: var(--cm-dark-border);
+  --cm-ink: var(--cm-dark-ink);
+  --cm-ink-body: var(--cm-dark-ink-body);
+  --cm-ink-secondary: var(--cm-dark-ink-secondary);
+  --cm-ink-muted: var(--cm-dark-ink-muted);
+  --cm-text-body: var(--cm-dark-ink-body);
+  --cm-text-secondary: var(--cm-dark-ink-secondary);
+  --cm-text-tertiary: var(--cm-dark-ink-muted);
+  --cm-accent: var(--cm-dark-cyan);
+  --cm-accent-soft: var(--cm-dark-cyan-soft);
+  --cm-accent-border: var(--cm-dark-cyan-border);
+  --cm-accent-ink: #0A0F1E;
+  background-color: var(--cm-dark-bg);
+  color: var(--cm-dark-ink-body);
+}
+
+.slidev-layout.cm-light {
+  --cm-bg: var(--cm-light-bg);
+  --cm-surface: var(--cm-light-surface);
+  --cm-border-color: var(--cm-light-border);
+  --cm-border: var(--cm-light-border);
+  --cm-ink: var(--cm-light-ink);
+  --cm-ink-body: var(--cm-light-ink-secondary);
+  --cm-ink-secondary: var(--cm-light-ink-secondary);
+  --cm-ink-muted: var(--cm-light-ink-muted);
+  --cm-text-body: var(--cm-light-ink-secondary);
+  --cm-text-secondary: var(--cm-light-ink-secondary);
+  --cm-text-tertiary: var(--cm-light-ink-muted);
+  --cm-accent: var(--cm-light-cyan);
+  --cm-accent-soft: var(--cm-light-cyan-soft);
+  --cm-accent-border: var(--cm-light-cyan-border);
+  --cm-accent-ink: #FFFFFF;
+  background-color: var(--cm-light-bg);
+  color: var(--cm-light-ink-secondary);
+}
+
+/* Single Accent per Slide (Dark Mode Defaults) */
+.slidev-layout.cm-accent-cyan {
+  --cm-accent: var(--cm-dark-cyan);
+  --cm-accent-soft: var(--cm-dark-cyan-soft);
+  --cm-accent-border: var(--cm-dark-cyan-border);
+  --cm-accent-ink: #0A0F1E;
+}
+
+.slidev-layout.cm-accent-magenta {
+  --cm-accent: var(--cm-dark-magenta);
+  --cm-accent-soft: var(--cm-dark-magenta-soft);
+  --cm-accent-border: var(--cm-dark-magenta-border);
+  --cm-accent-ink: #0A0F1E;
+}
+
+.slidev-layout.cm-accent-green {
+  --cm-accent: var(--cm-dark-green);
+  --cm-accent-soft: var(--cm-dark-green-soft);
+  --cm-accent-border: var(--cm-dark-green-border);
+  --cm-accent-ink: #0A0F1E;
+}
+
+/* Single Accent per Slide (Light Mode WCAG AA Contrast Overrides) */
+.slidev-layout.cm-light.cm-accent-cyan {
+  --cm-accent: var(--cm-light-cyan);
+  --cm-accent-soft: var(--cm-light-cyan-soft);
+  --cm-accent-border: var(--cm-light-cyan-border);
+  --cm-accent-ink: #FFFFFF;
+}
+
+.slidev-layout.cm-light.cm-accent-magenta {
+  --cm-accent: var(--cm-light-magenta);
+  --cm-accent-soft: var(--cm-light-magenta-soft);
+  --cm-accent-border: var(--cm-light-magenta-border);
+  --cm-accent-ink: #FFFFFF;
+}
+
+.slidev-layout.cm-light.cm-accent-green {
+  --cm-accent: var(--cm-light-green);
+  --cm-accent-soft: var(--cm-light-green-soft);
+  --cm-accent-border: var(--cm-light-green-border);
+  --cm-accent-ink: #FFFFFF;
+}
+
+/* ==========================================================================
+   Typographic Hierarchy (Bound to Adaptive Ink & --cm-accent)
+   ========================================================================== */
 .slidev-layout h1 {
   font-family: var(--cm-font-principal);
   font-size: 2.25rem;
@@ -58,99 +147,111 @@ body,
   line-height: 1.12;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--cm-blanco-consola);
+  color: var(--cm-ink);
   margin: 0 0 0.6rem 0;
 }
 
 .slidev-layout h2 {
   font-family: var(--cm-font-principal);
-  font-size: 1.9rem;
+  font-size: 1.85rem;
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--cm-cyan-electrico);
-  margin: 0 0 0.65rem 0;
+  color: var(--cm-accent);
+  margin: 0 0 0.6rem 0;
 }
 
 .slidev-layout h3 {
   font-family: var(--cm-font-principal);
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  color: var(--cm-rosa-ajolote);
-  margin: 0 0 0.5rem 0;
+  color: var(--cm-ink);
+  margin: 0 0 0.45rem 0;
 }
 
 .slidev-layout h4 {
   font-family: var(--cm-font-principal);
-  font-size: 1.18rem;
+  font-size: 1.12rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--cm-verde-terminal);
+  color: var(--cm-accent);
   margin: 0 0 0.4rem 0;
 }
 
 .slidev-layout h5 {
   font-family: var(--cm-font-principal);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: var(--cm-blanco-consola);
+  color: var(--cm-ink);
   margin: 0 0 0.35rem 0;
 }
 
 .slidev-layout h6 {
   font-family: var(--cm-font-mono);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.24;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--cm-rosa-ajolote);
+  color: var(--cm-accent);
   margin: 0 0 0.35rem 0;
 }
 
-/* Body Reading Ergonomics (line-height >= 1.6, Slate 200 on Obsidiana) */
 .slidev-layout p {
   font-family: var(--cm-font-secundaria);
-  color: var(--cm-text-body);
-  line-height: 1.65;
-  margin-bottom: 0.85rem;
+  color: var(--cm-ink-body);
+  line-height: 1.62;
+  margin-bottom: 0.8rem;
 }
 
 .slidev-layout .lead,
 .slidev-layout .lead-text {
-  font-size: 1.15rem;
-  color: var(--cm-text-secondary);
+  font-size: 1.12rem;
+  color: var(--cm-ink-secondary);
   line-height: 1.6;
 }
 
 .slidev-layout strong,
 .slidev-layout b {
   font-weight: 700;
-  color: var(--cm-blanco-consola);
+  color: var(--cm-ink);
 }
 
-/* Anti-Pattern #3: Zero Italics for Emphasis -> Rosa Ajolote SemiBold */
+/* Emphasis linked to --cm-accent (zero italics) */
 .slidev-layout em,
 .slidev-layout i:not([class]) {
   font-style: normal;
   font-weight: 600;
-  color: var(--cm-rosa-ajolote);
+  color: var(--cm-accent);
 }
 
-/* Links (Section 5 DESIGN.md) — exclude CTA/button anchors */
+/* Inline code linked to --cm-accent */
+.slidev-layout :not(pre) > code {
+  font-family: var(--cm-font-mono);
+  font-size: 0.9em;
+  font-weight: 600;
+  font-variant-ligatures: contextual;
+  color: var(--cm-accent);
+  background: var(--cm-accent-soft);
+  border: 1px solid var(--cm-accent-border);
+  border-radius: 4px;
+  padding: 0.08em 0.38em;
+}
+
+/* Links — exclude CTA/button anchors */
 .slidev-layout a:not(.cm-cmd-btn):not([class*="cm-btn"]) {
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
   text-decoration: underline;
-  text-decoration-color: rgba(0, 240, 255, 0.35);
+  text-decoration-color: var(--cm-accent-border);
   text-underline-offset: 4px;
   border-bottom: none;
   transition: background-color 0.2s ease, text-decoration-color 0.2s ease;
@@ -159,21 +260,21 @@ body,
 }
 
 .slidev-layout a:not(.cm-cmd-btn):not([class*="cm-btn"]):hover {
-  text-decoration-color: var(--cm-cyan-electrico);
-  background-color: rgba(0, 240, 255, 0.12);
+  text-decoration-color: var(--cm-accent);
+  background-color: var(--cm-accent-soft);
 }
 
-/* Lists — Terminal / HUD Bullet Markers */
+/* Lists — Terminal Bullet Markers bound to --cm-accent */
 .slidev-layout ul,
 .slidev-layout ol {
-  margin: 0.5rem 0 1rem 0;
+  margin: 0.45rem 0 0.9rem 0;
   padding-left: 1.4rem;
 }
 
 .slidev-layout li {
-  line-height: 1.62;
-  margin-bottom: 0.45rem;
-  color: var(--cm-text-body);
+  line-height: 1.6;
+  margin-bottom: 0.42rem;
+  color: var(--cm-ink-body);
 }
 
 .slidev-layout ul > li {
@@ -188,62 +289,78 @@ body,
   top: 0;
   font-family: var(--cm-font-mono);
   font-weight: 800;
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
 }
 
 .slidev-layout ol > li::marker {
   font-family: var(--cm-font-mono);
   font-weight: 700;
-  color: var(--cm-rosa-ajolote);
+  color: var(--cm-accent);
 }
 
-/* Blockquotes — Glassmorphism + Cyan Left Border, Zero Serif/Italic */
+/* Badges linked to --cm-accent */
+.slidev-layout .cm-badge {
+  border-color: var(--cm-accent-border);
+}
+
+.slidev-layout .cm-badge--accent,
+.slidev-layout.cm-light .cm-badge--outline-cyan,
+.slidev-layout.cm-light .cm-badge--outline-pink {
+  background: var(--cm-accent-soft);
+  color: var(--cm-accent);
+  border: 1px solid var(--cm-accent-border);
+}
+
+/* Blockquotes — Accent Left Border */
 .slidev-layout blockquote {
-  background: var(--glass-bg-soft);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  border-left: 4px solid var(--cm-cyan-electrico);
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border-color);
+  border-left: 4px solid var(--cm-accent);
   border-radius: 0 0.75rem 0.75rem 0;
   padding: 0.85rem 1.25rem;
-  margin: 1rem 0;
-  color: var(--cm-blanco-consola);
+  margin: 0.9rem 0;
+  color: var(--cm-ink);
   font-style: normal;
 }
 
 .slidev-layout blockquote p {
   margin: 0;
-  color: var(--cm-blanco-consola);
+  color: var(--cm-ink);
 }
 
-/* Tables — High-Contrast Technical Grid */
+/* ==========================================================================
+   Tables — Dark Technical Grid & Clean Light Mode Tables
+   ========================================================================== */
 .slidev-layout table {
   width: 100%;
-  border-collapse: collapse;
-  margin: 0.75rem 0;
-  font-size: 0.9rem;
-  background: rgba(2, 6, 23, 0.55);
-  border: 1px solid var(--cm-border);
-  border-radius: 0.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0.65rem 0;
+  font-size: 0.88rem;
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border-color);
+  border-radius: 0.65rem;
   overflow: hidden;
+  text-align: left;
 }
 
 .slidev-layout thead th {
   font-family: var(--cm-font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--cm-cyan-electrico);
-  background: rgba(0, 240, 255, 0.08);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--cm-accent);
+  background: var(--cm-accent-soft);
+  border-bottom: 1px solid var(--cm-border-color);
   padding: 0.6rem 0.85rem;
   text-align: left;
 }
 
 .slidev-layout tbody td {
   padding: 0.55rem 0.85rem;
-  border-bottom: 1px solid var(--glass-border);
-  color: var(--cm-text-body);
+  border-bottom: 1px solid var(--cm-border-color);
+  color: var(--cm-ink-body);
 }
 
 .slidev-layout tbody tr:last-child td {
@@ -251,42 +368,219 @@ body,
 }
 
 .slidev-layout tbody tr:hover td {
-  background: rgba(0, 240, 255, 0.04);
+  background: var(--cm-accent-soft);
 }
 
-/* Horizontal Rule — Neon Hairline */
+/* Clean Light Mode Tables */
+.slidev-layout.cm-light table {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.65rem;
+}
+
+.slidev-layout.cm-light thead th {
+  background: #F8FAFC;
+  color: var(--cm-accent);
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.slidev-layout.cm-light tbody td {
+  color: #334155;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.slidev-layout.cm-light tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.slidev-layout.cm-light tbody tr:hover td {
+  background: var(--cm-accent-soft);
+}
+
+/* Horizontal Rule */
 .slidev-layout hr {
   border: none;
   height: 1px;
-  background: linear-gradient(90deg, var(--cm-rosa-ajolote), var(--cm-cyan-electrico) 60%, transparent);
-  margin: 1rem 0;
-  opacity: 0.7;
+  background: var(--cm-border-color);
+  margin: 0.9rem 0;
 }
 
-/* Neon Glow Utilities (Section 5 DESIGN.md) */
+/* ==========================================================================
+   Reusable Bento, Accent, Chip, Callout & Bitxo Stage Utilities
+   ========================================================================== */
+.cm-bento {
+  background: var(--cm-surface);
+  color: var(--cm-ink-body);
+  border: 1px solid var(--cm-border-color);
+  border-radius: 0.85rem;
+  padding: 1rem 1.2rem;
+  text-align: left;
+}
+
+.cm-bento-white {
+  background: #FFFFFF;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.85rem;
+  padding: 1rem 1.2rem;
+  text-align: left;
+}
+
+.cm-bento-dark {
+  background: #131C31;
+  color: #E2E8F0;
+  border: 1px solid #1E293B;
+  border-radius: 0.85rem;
+  padding: 1rem 1.2rem;
+  text-align: left;
+}
+
+.cm-bento-l {
+  border-left: 3px solid var(--cm-accent) !important;
+}
+
+.cm-bento-t {
+  border-top: 3px solid var(--cm-accent) !important;
+}
+
+.cm-accent-text {
+  color: var(--cm-accent) !important;
+}
+
+.cm-accent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-family: var(--cm-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  background: var(--cm-accent-soft);
+  color: var(--cm-accent);
+  border: 1px solid var(--cm-accent-border);
+  white-space: nowrap;
+}
+
+.cm-accent-pill-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-family: var(--cm-font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  background: var(--cm-accent);
+  color: var(--cm-accent-ink);
+  border: 1px solid var(--cm-accent);
+  white-space: nowrap;
+}
+
+.cm-chip-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--cm-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+  background: #F8FAFC;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+}
+
+.cm-chip-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--cm-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  background: var(--cm-accent-soft);
+  color: var(--cm-accent);
+  border: 1px solid var(--cm-accent-border);
+}
+
+.cm-callout-light {
+  background: #F8FAFC;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid var(--cm-accent);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.85rem 1.15rem;
+  text-align: left;
+}
+
+.cm-bitxo-stage-dark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #131C31;
+  border: 1px solid #1E293B;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.cm-bitxo-stage-light {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.cm-bitxo-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ==========================================================================
+   Neon Glow & Display Utilities
+   ========================================================================== */
 .asset-glow-cyan {
-  filter: drop-shadow(0 0 5px #00F0FF) drop-shadow(0 0 15px rgba(0, 240, 255, 0.5));
+  filter: drop-shadow(0 0 5px #00E5FF) drop-shadow(0 0 15px rgba(0, 229, 255, 0.5));
 }
 
 .asset-glow-pink {
-  filter: drop-shadow(0 0 5px #FF2A6D) drop-shadow(0 0 15px rgba(255, 42, 109, 0.5));
+  filter: drop-shadow(0 0 5px #FF2A85) drop-shadow(0 0 15px rgba(255, 42, 133, 0.5));
 }
 
 .asset-glow-green {
-  filter: drop-shadow(0 0 5px #05FF00) drop-shadow(0 0 12px rgba(5, 255, 0, 0.45));
+  filter: drop-shadow(0 0 5px #00E676) drop-shadow(0 0 12px rgba(0, 230, 118, 0.45));
 }
 
 /* Subtle RGB Split for Hero Display Elements Only (never legal/dates/body) */
 .cm-hero-glitch {
   text-shadow:
-    -1.5px 0 rgba(255, 42, 109, 0.65),
-    1.5px 0 rgba(0, 240, 255, 0.65);
+    -1.5px 0 rgba(255, 42, 133, 0.65),
+    1.5px 0 rgba(0, 229, 255, 0.65);
 }
 
 /* Blinking Terminal Cursor */
 .cm-cursor::after {
   content: '_';
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
   font-family: var(--cm-font-mono);
   animation: cm-blink 1s steps(2, start) infinite;
 }
@@ -297,10 +591,10 @@ body,
   }
 }
 
-/* Slidev Mermaid Dark Integration */
+/* Slidev Mermaid Integration */
 .slidev-layout .mermaid {
-  background: rgba(2, 6, 23, 0.55);
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border-color);
   border-radius: 0.75rem;
   padding: 0.65rem 0.9rem;
   display: flex;
