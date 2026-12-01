@@ -7,12 +7,11 @@ defineProps<{
 </script>
 
 <template>
-  <!-- Zero Serif, Zero Italic: Section 3 Anti-Patterns #2 & #3 -->
   <div class="slidev-layout cm-quote-layout">
     <div class="cm-quote-card">
       <div class="cm-quote-top">
         <span class="cm-quote-glyph">/*</span>
-        <NeonBadge v-if="tag" variant="outline-pink" size="sm">{{ tag }}</NeonBadge>
+        <span v-if="tag" class="cm-accent-pill">{{ tag }}</span>
       </div>
 
       <div class="cm-quote-body">
@@ -33,19 +32,18 @@ defineProps<{
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 4rem 3.75rem 4rem;
+  padding: 2.5rem 4rem 3.5rem 4rem;
 }
 
 .cm-quote-card {
   width: 100%;
   max-width: 780px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-left: 5px solid var(--cm-cyan-electrico);
-  border-radius: 0 1.25rem 1.25rem 0;
-  padding: 2.25rem 2.5rem;
-  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.5);
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border-color);
+  border-left: 4px solid var(--cm-accent);
+  border-radius: 0 1rem 1rem 0;
+  padding: 2.15rem 2.4rem;
+  text-align: left;
 }
 
 .cm-quote-top {
@@ -57,24 +55,24 @@ defineProps<{
 
 .cm-quote-glyph {
   font-family: var(--cm-font-mono);
-  font-size: 2.2rem;
+  font-size: 2.1rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--cm-rosa-ajolote);
+  color: var(--cm-accent);
 }
 
 .cm-quote-body :deep(p),
 .cm-quote-body :deep(h1),
 .cm-quote-body :deep(h2) {
   font-family: var(--cm-font-secundaria);
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   font-weight: 600;
   font-style: normal;
   text-transform: none;
   letter-spacing: 0;
   line-height: 1.48;
-  color: var(--cm-blanco-consola);
-  margin: 0 0 1.4rem 0;
+  color: var(--cm-ink);
+  margin: 0 0 1.35rem 0;
 }
 
 .cm-quote-footer {
@@ -87,16 +85,16 @@ defineProps<{
 }
 
 .cm-quote-prompt {
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
   font-weight: 800;
 }
 
 .cm-quote-author {
-  color: var(--cm-blanco-consola);
+  color: var(--cm-ink);
   font-weight: 700;
 }
 
 .cm-quote-role {
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
 }
 </style>

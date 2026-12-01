@@ -5,11 +5,14 @@ import { useNav } from '@slidev/client'
 const props = withDefaults(defineProps<{
   tab?: string
   badge?: string
+  badgeVariant?: 'pink' | 'cyan' | 'green' | 'outline-cyan' | 'outline-pink'
   ratio?: '50-50' | '40-60' | '60-40'
   divider?: boolean
+  hideWindowBar?: boolean
 }>(), {
   ratio: '50-50',
   divider: true,
+  hideWindowBar: false,
 })
 
 const { currentPage } = useNav()
@@ -25,21 +28,20 @@ const gridCols = computed(() => {
 
 <template>
   <div class="slidev-layout cm-two-cols">
-    <header class="cm-window-bar">
+    <header v-if="!hideWindowBar" class="cm-window-bar">
       <div class="cm-window-tabs">
         <div class="cm-window-tab">
           <span class="cm-tab-prefix">&gt;_</span>
           <span>{{ tabLabel }}</span>
         </div>
-        <div class="cm-window-breadcrumb">split-view</div>
       </div>
-      <div class="cm-window-actions">
-        <NeonBadge v-if="badge" variant="outline-cyan" size="sm">{{ badge }}</NeonBadge>
-        <div class="cm-window-controls" aria-hidden="true">
-          <span class="cm-wc-btn">−</span>
-          <span class="cm-wc-btn">□</span>
-          <span class="cm-wc-btn cm-wc-close">×</span>
-        </div>
+
+      <div v-if="badge || $slots.actions" class="cm-window-actions">
+        <slot name="actions">
+          <NeonBadge v-if="badge" :variant="badgeVariant || 'outline-cyan'" size="sm">
+            {{ badge }}
+          </NeonBadge>
+        </slot>
       </div>
     </header>
 
@@ -64,77 +66,60 @@ const gridCols = computed(() => {
 .cm-two-cols {
   display: flex;
   flex-direction: column;
-  padding-bottom: 34px;
+  padding-bottom: 28px;
 }
 
 .cm-window-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 36px;
-  padding: 0 18px;
-  background: rgba(2, 6, 23, 0.85);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+  height: 34px;
+  padding: 0 2.75rem;
+  background: var(--cm-bg);
+  border-bottom: 1px solid var(--cm-border-color);
   font-family: var(--cm-font-mono);
-  font-size: 12px;
+  font-size: 11px;
   flex-shrink: 0;
+}
+
+.cm-two-cols.cm-light .cm-window-bar {
+  background: #F8FAFC;
+  border-bottom-color: #E2E8F0;
+}
+
+.cm-two-cols.cm-dark .cm-window-bar {
+  background: #0A0F1E;
+  border-bottom-color: #1E293B;
 }
 
 .cm-window-tabs {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   height: 100%;
 }
 
 .cm-window-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   height: 100%;
-  padding: 0 12px;
-  color: var(--cm-blanco-consola);
+  padding: 0 2px;
+  color: var(--cm-ink);
   font-weight: 700;
-  border-bottom: 2px solid var(--cm-cyan-electrico);
-  background: rgba(15, 23, 42, 0.75);
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--cm-accent);
 }
 
 .cm-tab-prefix {
-  color: var(--cm-rosa-ajolote);
-}
-
-.cm-window-breadcrumb {
-  color: var(--cm-text-tertiary);
-  font-size: 11px;
+  color: var(--cm-accent);
+  font-weight: 800;
 }
 
 .cm-window-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.cm-window-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cm-wc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  font-size: 12px;
-  color: var(--cm-text-secondary);
-  border: 1px solid rgba(248, 250, 252, 0.14);
-  border-radius: 3px;
-}
-
-.cm-wc-close {
-  color: var(--cm-rosa-ajolote);
-  border-color: rgba(255, 42, 109, 0.35);
+  gap: 10px;
 }
 
 .cm-two-cols-wrap {
@@ -142,13 +127,15 @@ const gridCols = computed(() => {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.3rem 2.5rem 1rem 2.5rem;
+  padding: 1.15rem 2.75rem 2.85rem 2.75rem;
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 .cm-two-cols-header {
-  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+  margin-bottom: 0.85rem;
+  text-align: left;
 }
 
 .cm-two-cols-grid {
@@ -156,11 +143,26 @@ const gridCols = computed(() => {
   min-height: 0;
   display: grid;
   gap: 2rem;
-  align-items: start;
+  align-items: stretch;
+}
+
+.cm-col-left,
+.cm-col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  text-align: left;
+}
+
+.cm-col-left :deep(> :last-child),
+.cm-col-right :deep(> :last-child) {
+  margin-bottom: 0;
 }
 
 .cm-col-right--divided {
   padding-left: 2rem;
-  border-left: 1px solid rgba(0, 240, 255, 0.2);
+  border-left: 1px solid var(--cm-border-color);
 }
 </style>

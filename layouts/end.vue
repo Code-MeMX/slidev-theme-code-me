@@ -12,12 +12,9 @@ withDefaults(defineProps<{
 
 <template>
   <div class="slidev-layout cm-end">
-    <SyntaxRain />
-    <div class="cm-end-glow" aria-hidden="true" />
-
     <div class="cm-end-center">
       <CodeMeLogo variant="master" :width="168" compact />
-      <NeonBadge variant="green" size="md">{{ status }}</NeonBadge>
+      <span class="cm-accent-pill">{{ status }}</span>
       <div class="cm-end-slot">
         <slot>
           <h1>{{ tagline }}</h1>
@@ -38,19 +35,7 @@ withDefaults(defineProps<{
   justify-content: space-between;
   align-items: center;
   text-align: center;
-  padding: 2rem 3rem 1.25rem 3rem;
-}
-
-.cm-end-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 580px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(255, 42, 109, 0.08) 45%, transparent 72%);
-  pointer-events: none;
-  z-index: 0;
+  padding: 2rem 2.75rem 1.35rem 2.75rem;
 }
 
 .cm-end-center {
@@ -73,7 +58,7 @@ withDefaults(defineProps<{
 
 .cm-end-slot :deep(p) {
   font-size: 1.05rem;
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
   margin-bottom: 0.75rem;
 }
 
@@ -81,5 +66,6 @@ withDefaults(defineProps<{
   position: relative;
   z-index: 2;
   width: 100%;
+  flex-shrink: 0;
 }
 </style>

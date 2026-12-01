@@ -1,15 +1,14 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
   eyebrow?: string
-  accent?: 'cyan' | 'pink' | 'green'
+  accent?: 'cyan' | 'magenta' | 'pink' | 'green'
 }>(), {
-  accent: 'pink',
+  accent: undefined,
 })
 </script>
 
 <template>
-  <div class="slidev-layout cm-statement" :class="`cm-statement--${accent}`">
-    <div class="cm-stmt-glow" aria-hidden="true" />
+  <div class="slidev-layout cm-statement" :class="accent ? `cm-statement--${accent}` : undefined">
     <div class="cm-stmt-inner">
       <div v-if="eyebrow" class="cm-stmt-eyebrow">{{ eyebrow }}</div>
       <div class="cm-stmt-content">
@@ -25,25 +24,7 @@ withDefaults(defineProps<{
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.5rem 4rem 3.75rem 4rem;
-}
-
-.cm-stmt-glow {
-  position: absolute;
-  width: 560px;
-  height: 260px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(255, 42, 109, 0.14) 0%, transparent 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cm-statement--cyan .cm-stmt-glow {
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.14) 0%, transparent 72%);
-}
-
-.cm-statement--green .cm-stmt-glow {
-  background: radial-gradient(circle, rgba(5, 255, 0, 0.12) 0%, transparent 72%);
+  padding: 2.5rem 4rem 3.5rem 4rem;
 }
 
 .cm-stmt-inner {
@@ -59,12 +40,25 @@ withDefaults(defineProps<{
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
   margin-bottom: 1rem;
   padding: 0.25rem 0.75rem;
-  border: 1px solid rgba(0, 240, 255, 0.35);
+  border: 1px solid var(--cm-accent-border);
   border-radius: 4px;
-  background: rgba(0, 240, 255, 0.08);
+  background: var(--cm-accent-soft);
+}
+
+.cm-statement--pink .cm-stmt-eyebrow,
+.cm-statement--magenta .cm-stmt-eyebrow {
+  color: var(--cm-rosa-ajolote);
+  border-color: var(--cm-dark-magenta-border);
+  background: var(--cm-dark-magenta-soft);
+}
+
+.cm-statement--green .cm-stmt-eyebrow {
+  color: var(--cm-verde-terminal);
+  border-color: var(--cm-dark-green-border);
+  background: var(--cm-dark-green-soft);
 }
 
 .cm-stmt-content :deep(h1) {
@@ -76,7 +70,7 @@ withDefaults(defineProps<{
 
 .cm-stmt-content :deep(p) {
   font-size: 1.2rem;
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
   max-width: 680px;
   margin-left: auto;
   margin-right: auto;

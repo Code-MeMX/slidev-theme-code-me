@@ -5,26 +5,23 @@ withDefaults(defineProps<{
   caption?: string
   tab?: string
   overlay?: boolean
+  hideWindowBar?: boolean
 }>(), {
   alt: 'Visual CODE ME',
   tab: 'visual_hud.tsx',
   overlay: false,
+  hideWindowBar: false,
 })
 </script>
 
 <template>
   <div class="slidev-layout cm-img-right">
-    <header class="cm-window-bar">
+    <header v-if="!hideWindowBar" class="cm-window-bar">
       <div class="cm-window-tabs">
         <div class="cm-window-tab">
           <span class="cm-tab-prefix">&gt;_</span>
           <span>{{ tab }}</span>
         </div>
-      </div>
-      <div class="cm-window-controls" aria-hidden="true">
-        <span class="cm-wc-btn">−</span>
-        <span class="cm-wc-btn">□</span>
-        <span class="cm-wc-btn cm-wc-close">×</span>
       </div>
     </header>
 
@@ -54,20 +51,30 @@ withDefaults(defineProps<{
 .cm-img-right {
   display: flex;
   flex-direction: column;
-  padding-bottom: 34px;
+  padding-bottom: 28px;
 }
 
 .cm-window-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 36px;
-  padding: 0 18px;
-  background: rgba(2, 6, 23, 0.85);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+  height: 34px;
+  padding: 0 2.75rem;
+  background: var(--cm-bg);
+  border-bottom: 1px solid var(--cm-border-color);
   font-family: var(--cm-font-mono);
-  font-size: 12px;
+  font-size: 11px;
   flex-shrink: 0;
+}
+
+.cm-img-right.cm-light .cm-window-bar {
+  background: #F8FAFC;
+  border-bottom-color: #E2E8F0;
+}
+
+.cm-img-right.cm-dark .cm-window-bar {
+  background: #0A0F1E;
+  border-bottom-color: #1E293B;
 }
 
 .cm-window-tabs {
@@ -79,40 +86,18 @@ withDefaults(defineProps<{
 .cm-window-tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   height: 100%;
-  padding: 0 12px;
-  color: var(--cm-blanco-consola);
+  padding: 0 2px;
+  color: var(--cm-ink);
   font-weight: 700;
-  border-bottom: 2px solid var(--cm-cyan-electrico);
-  background: rgba(15, 23, 42, 0.75);
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--cm-accent);
 }
 
 .cm-tab-prefix {
-  color: var(--cm-rosa-ajolote);
-}
-
-.cm-window-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cm-wc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  font-size: 12px;
-  color: var(--cm-text-secondary);
-  border: 1px solid rgba(248, 250, 252, 0.14);
-  border-radius: 3px;
-}
-
-.cm-wc-close {
-  color: var(--cm-rosa-ajolote);
-  border-color: rgba(255, 42, 109, 0.35);
+  color: var(--cm-accent);
+  font-weight: 800;
 }
 
 .cm-ir-grid {
@@ -122,9 +107,13 @@ withDefaults(defineProps<{
   grid-template-columns: 1.05fr 1fr;
   gap: 2.25rem;
   align-items: center;
-  padding: 1.3rem 2.5rem 1rem 2.5rem;
+  padding: 1.15rem 2.75rem 2.85rem 2.75rem;
   overflow-y: auto;
   overflow-x: hidden;
+}
+
+.cm-ir-copy {
+  text-align: left;
 }
 
 .cm-ir-media {
@@ -137,8 +126,8 @@ withDefaults(defineProps<{
 .cm-hud-frame {
   position: relative;
   padding: 8px;
-  background: rgba(2, 6, 23, 0.6);
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-border-color);
   border-radius: 0.6rem;
   overflow: hidden;
 }
@@ -146,7 +135,7 @@ withDefaults(defineProps<{
 .cm-ir-img {
   display: block;
   width: 100%;
-  max-height: 360px;
+  max-height: 340px;
   object-fit: cover;
   border-radius: 0.35rem;
 }
@@ -154,7 +143,7 @@ withDefaults(defineProps<{
 .cm-ir-overlay {
   position: absolute;
   inset: 8px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(10, 15, 30, 0.7);
   border-radius: 0.35rem;
   pointer-events: none;
 }
@@ -170,35 +159,35 @@ withDefaults(defineProps<{
 .cm-corner--tl {
   top: 0;
   left: 0;
-  border-top: 2px solid var(--cm-cyan-electrico);
-  border-left: 2px solid var(--cm-cyan-electrico);
+  border-top: 2px solid var(--cm-accent);
+  border-left: 2px solid var(--cm-accent);
 }
 
 .cm-corner--tr {
   top: 0;
   right: 0;
-  border-top: 2px solid var(--cm-rosa-ajolote);
-  border-right: 2px solid var(--cm-rosa-ajolote);
+  border-top: 2px solid var(--cm-accent);
+  border-right: 2px solid var(--cm-accent);
 }
 
 .cm-corner--bl {
   bottom: 0;
   left: 0;
-  border-bottom: 2px solid var(--cm-rosa-ajolote);
-  border-left: 2px solid var(--cm-rosa-ajolote);
+  border-bottom: 2px solid var(--cm-accent);
+  border-left: 2px solid var(--cm-accent);
 }
 
 .cm-corner--br {
   bottom: 0;
   right: 0;
-  border-bottom: 2px solid var(--cm-cyan-electrico);
-  border-right: 2px solid var(--cm-cyan-electrico);
+  border-bottom: 2px solid var(--cm-accent);
+  border-right: 2px solid var(--cm-accent);
 }
 
 .cm-ir-caption {
   font-family: var(--cm-font-mono);
   font-size: 0.75rem;
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
   text-align: right;
 }
 </style>

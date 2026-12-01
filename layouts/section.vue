@@ -1,7 +1,7 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
   module?: string
-  accent?: 'cyan' | 'pink' | 'green'
+  accent?: 'cyan' | 'magenta' | 'pink' | 'green'
   showWeave?: boolean
 }>(), {
   module: '// NEXT_MODULE',
@@ -12,8 +12,6 @@ withDefaults(defineProps<{
 
 <template>
   <div class="slidev-layout cm-section" :class="`cm-section--${accent}`">
-    <SyntaxRain />
-
     <div class="cm-section-inner">
       <div class="cm-section-eyebrow">{{ module }}</div>
       <div class="cm-section-content">
@@ -39,10 +37,12 @@ withDefaults(defineProps<{
   width: 100%;
   max-width: 820px;
   padding-left: 1.75rem;
-  border-left: 5px solid var(--cm-cyan-electrico);
+  border-left: 4px solid var(--cm-accent);
+  text-align: left;
 }
 
-.cm-section--pink .cm-section-inner {
+.cm-section--pink .cm-section-inner,
+.cm-section--magenta .cm-section-inner {
   border-left-color: var(--cm-rosa-ajolote);
 }
 
@@ -52,15 +52,16 @@ withDefaults(defineProps<{
 
 .cm-section-eyebrow {
   font-family: var(--cm-font-mono);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
   margin-bottom: 0.65rem;
 }
 
-.cm-section--pink .cm-section-eyebrow {
+.cm-section--pink .cm-section-eyebrow,
+.cm-section--magenta .cm-section-eyebrow {
   color: var(--cm-rosa-ajolote);
 }
 
@@ -77,7 +78,7 @@ withDefaults(defineProps<{
 
 .cm-section-content :deep(p) {
   font-size: 1.15rem;
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
   max-width: 640px;
 }
 

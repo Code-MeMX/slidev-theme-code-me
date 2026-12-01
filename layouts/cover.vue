@@ -20,7 +20,6 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
 
 <template>
   <div class="slidev-layout cm-cover">
-    <!-- Optional Photo Background with Mandatory #0F172A 70% Overlay (Section 4) -->
     <div
       v-if="background"
       class="cm-cover-bg"
@@ -28,23 +27,13 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
     />
     <div v-if="background" class="cm-cover-overlay" />
 
-    <!-- Subtle Ambient Radial Glows (never overpowering text contrast) -->
-    <div class="cm-cover-glow-cyan" aria-hidden="true" />
-    <div class="cm-cover-glow-pink" aria-hidden="true" />
-
-    <!-- Pattern B: Lluvia de Sintaxis (<= 10% opacity) -->
-    <SyntaxRain />
-
-    <!-- Top Brand & HUD Row -->
     <header class="cm-cover-header">
       <CodeMeLogo variant="master" :width="148" compact />
       <div class="cm-cover-hud">
-        <span class="cm-hud-coord">(X:00, Y:00)</span>
-        <NeonBadge variant="outline-cyan" size="sm">{{ tag }}</NeonBadge>
+        <span class="cm-accent-pill">{{ tag }}</span>
       </div>
     </header>
 
-    <!-- Hero Content -->
     <main class="cm-cover-main">
       <div class="cm-cover-accent-line" />
       <div class="cm-cover-slot">
@@ -52,7 +41,6 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
       </div>
     </main>
 
-    <!-- Bottom Metadata & Pixel Weave -->
     <footer class="cm-cover-meta">
       <div class="cm-cover-meta-row">
         <span v-if="resolvedAuthor" class="cm-meta-item">
@@ -75,7 +63,7 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.4rem 3rem 1.4rem 3rem;
+  padding: 1.5rem 2.75rem 1.5rem 2.75rem;
 }
 
 .cm-cover-bg {
@@ -89,29 +77,7 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
 .cm-cover-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 23, 42, 0.78);
-  z-index: 0;
-}
-
-.cm-cover-glow-cyan {
-  position: absolute;
-  top: -120px;
-  right: -80px;
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.14) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cm-cover-glow-pink {
-  position: absolute;
-  bottom: -140px;
-  left: -80px;
-  width: 420px;
-  height: 420px;
-  background: radial-gradient(circle, rgba(255, 42, 109, 0.14) 0%, transparent 70%);
-  pointer-events: none;
+  background: rgba(10, 15, 30, 0.8);
   z-index: 0;
 }
 
@@ -126,6 +92,7 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .cm-cover-hud {
@@ -134,44 +101,41 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
   gap: 0.75rem;
 }
 
-.cm-hud-coord {
-  font-family: var(--cm-font-mono);
-  font-size: 0.72rem;
-  color: var(--cm-text-tertiary);
-  letter-spacing: 0.08em;
-}
-
 .cm-cover-main {
+  margin-top: auto;
+  margin-bottom: auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.9rem;
   max-width: 86%;
+  text-align: left;
 }
 
 .cm-cover-accent-line {
-  width: 68px;
-  height: 4px;
-  background: linear-gradient(90deg, var(--cm-rosa-ajolote), var(--cm-cyan-electrico));
+  width: 64px;
+  height: 3px;
+  background: var(--cm-accent);
   border-radius: 2px;
 }
 
 .cm-cover-slot :deep(h1) {
-  font-size: 3.15rem;
+  font-size: 3.1rem;
   font-weight: 900;
   line-height: 1.06;
   margin-bottom: 0.7rem;
-  color: var(--cm-blanco-consola);
+  color: var(--cm-ink);
 }
 
 .cm-cover-slot :deep(h2) {
   font-size: 1.35rem;
-  color: var(--cm-cyan-electrico);
+  color: var(--cm-accent);
   margin-bottom: 0.65rem;
 }
 
 .cm-cover-slot :deep(p) {
   font-size: 1.12rem;
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
   max-width: 680px;
   margin-bottom: 0.5rem;
 }
@@ -180,6 +144,7 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
+  flex-shrink: 0;
 }
 
 .cm-cover-meta-row {
@@ -189,12 +154,12 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
   gap: 1.5rem;
   font-family: var(--cm-font-mono);
   font-size: 0.78rem;
-  color: var(--cm-text-secondary);
+  color: var(--cm-ink-secondary);
   letter-spacing: 0.05em;
 }
 
 .cm-meta-key {
-  color: var(--cm-rosa-ajolote);
+  color: var(--cm-accent);
   font-weight: 700;
 }
 </style>
