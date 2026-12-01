@@ -1,4 +1,4 @@
-name: Publicar paquete en GitHub Packages
+name: Publicar paquete y release
 
 on:
   push:
@@ -12,12 +12,12 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
   publish:
-    name: Compilar y publicar en GitHub Packages
+    name: Compilar y publicar paquete y release
     runs-on: ubuntu-latest
 
     steps:
@@ -40,6 +40,7 @@ jobs:
         run: pnpm build
 
       - name: Configurar autenticación y resolver siguiente versión
+        id: resolve
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -53,7 +54,7 @@ jobs:
 
           node --input-type=module - <<'EOF'
           import { execSync } from 'node:child_process'
-          import { readFileSync, writeFileSync } from 'node:fs'
+          import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 
           const owner = process.env.GITHUB_REPOSITORY_OWNER.toLowerCase()
           const repo = process.env.GITHUB_REPOSITORY
@@ -107,9 +108,36 @@ jobs:
           }
 
           writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
+
+          if (process.env.GITHUB_OUTPUT) {
+            appendFileSync(
+              process.env.GITHUB_OUTPUT,
+              `version=${pkg.version}\ntag=v${pkg.version}\npackage_name=${pkg.name}\n`,
+            )
+          }
           EOF
 
       - name: Publicar paquete en GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm publish --no-git-checks --registry https://npm.pkg.github.com
+
+      - name: Publicar GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.resolve.outputs.tag }}
+          VERSION: ${{ steps.resolve.outputs.version }}
+          PACKAGE_NAME: ${{ steps.resolve.outputs.package_name }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG ya existe, omitiendo creación."
+            exit 0
+          fi
+
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$TARGET_SHA" \
+            --title "$TAG" \
+            --notes "Paquete publicado en GitHub Packages: \`${PACKAGE_NAME}@${VERSION}\`" \
+            --generate-notes
