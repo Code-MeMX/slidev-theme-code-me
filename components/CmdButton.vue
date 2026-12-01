@@ -1,9 +1,9 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
-  variant?: 'pink' | 'cyan' | 'green'
+  variant?: 'primary' | 'ghost' | 'pink' | 'cyan' | 'green'
   href?: string
 }>(), {
-  variant: 'pink',
+  variant: 'primary',
 })
 </script>
 
@@ -16,9 +16,9 @@ withDefaults(defineProps<{
     class="cm-cmd-btn"
     :class="`cm-cmd-btn--${variant}`"
   >
-    <span class="cm-cmd-bracket">[</span>
+    <span class="cm-cmd-bracket" aria-hidden="true">[</span>
     <span><slot /></span>
-    <span class="cm-cmd-bracket">]</span>
+    <span class="cm-cmd-bracket" aria-hidden="true">]</span>
   </component>
 </template>
 
@@ -26,54 +26,78 @@ withDefaults(defineProps<{
 .cm-cmd-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  padding: 0.55rem 1.1rem;
+  padding: 0.6rem 1.15rem;
   font-family: var(--cm-font-mono);
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.84rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--cm-obsidiana) !important;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
   text-decoration: none !important;
-  border-radius: 4px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .cm-cmd-btn:hover {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-1px);
 }
 
 .cm-cmd-bracket {
   opacity: 0.72;
 }
 
+.cm-cmd-btn--primary {
+  background-color: var(--cm-accent);
+  color: var(--cm-accent-ink) !important;
+  border-color: var(--cm-accent);
+}
+
+.cm-cmd-btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.cm-cmd-btn--ghost {
+  background-color: var(--cm-accent-soft);
+  color: var(--cm-accent) !important;
+  border-color: var(--cm-accent-border);
+}
+
+.cm-cmd-btn--ghost:hover {
+  border-color: var(--cm-accent);
+}
+
 .cm-cmd-btn--pink {
   background-color: var(--cm-rosa-ajolote);
-  box-shadow: 0 0 18px rgba(255, 42, 109, 0.35);
+  color: var(--cm-obsidiana) !important;
+  border-color: var(--cm-rosa-ajolote);
 }
 
 .cm-cmd-btn--pink:hover {
   background-color: var(--cm-rosa-light);
-  box-shadow: 0 0 24px rgba(255, 42, 109, 0.65);
 }
 
 .cm-cmd-btn--cyan {
   background-color: var(--cm-cyan-electrico);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+  color: var(--cm-obsidiana) !important;
+  border-color: var(--cm-cyan-electrico);
 }
 
 .cm-cmd-btn--cyan:hover {
-  background-color: var(--cm-cyan-electrico);
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.65);
+  filter: brightness(1.06);
 }
 
 .cm-cmd-btn--green {
   background-color: var(--cm-verde-terminal);
-  box-shadow: 0 0 18px rgba(5, 255, 0, 0.32);
+  color: var(--cm-obsidiana) !important;
+  border-color: var(--cm-verde-terminal);
 }
 
 .cm-cmd-btn--green:hover {
-  background-color: var(--cm-verde-terminal);
-  box-shadow: 0 0 24px rgba(5, 255, 0, 0.6);
+  filter: brightness(1.06);
 }
 </style>

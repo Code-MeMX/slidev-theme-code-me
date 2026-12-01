@@ -556,6 +556,41 @@ body,
 }
 
 /* ==========================================================================
+   Global Command CTA Buttons (.cm-cmd-btn--primary / .cm-cmd-btn--ghost)
+   ========================================================================== */
+.cm-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.15rem;
+  font-family: var(--cm-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-decoration: none !important;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.cm-cmd-btn--primary {
+  background-color: var(--cm-accent);
+  color: var(--cm-accent-ink) !important;
+  border-color: var(--cm-accent);
+}
+
+.cm-cmd-btn--ghost {
+  background-color: var(--cm-accent-soft);
+  color: var(--cm-accent) !important;
+  border-color: var(--cm-accent-border);
+}
+
+/* ==========================================================================
    Neon Glow & Display Utilities
    ========================================================================== */
 .asset-glow-cyan {
