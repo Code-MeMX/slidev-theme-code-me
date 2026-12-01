@@ -10,7 +10,6 @@ const fm = computed(() => (currentSlideRoute.value?.meta?.slide as any)?.frontma
 const layout = computed(() => fm.value.layout || 'default')
 
 const showGrid = computed(() => !fm.value.hideGrid)
-const showScanlines = computed(() => !fm.value.hideScanlines)
 const showStatusBar = computed(() => {
   if (fm.value.hideStatusBar === true) return false
   if (fm.value.hideStatusBar === false) return true
@@ -28,14 +27,12 @@ const modeTag = computed(() => fm.value.mode || 'MODE: AXOLOTL')
 </script>
 
 <template>
-  <!-- Layer 0: Base Ambient Textures (The Grid <= 10%, Digital Noise 3.5%, CRT Scanlines 4%) -->
+  <!-- Layer 0: Subtle Ambient Grid -->
   <div class="cm-ambient-layer" aria-hidden="true">
     <div v-if="showGrid" class="cm-bg-grid" />
-    <div class="cm-bg-noise" />
-    <div v-if="showScanlines" class="cm-bg-scanlines" />
   </div>
 
-  <!-- Layer 30: Persistent IDE Status Bar & Verde Terminal Progress Bar -->
+  <!-- Layer 30: Persistent Decorative Status Bar & 2px Progress Track -->
   <footer class="cm-global-footer">
     <div v-if="showStatusBar" class="cm-status-bar">
       <div class="cm-status-left">
@@ -69,37 +66,14 @@ const modeTag = computed(() => fm.value.mode || 'MODE: AXOLOTL')
   overflow: hidden;
 }
 
-/* Pattern A: Retícula Maestra (The Grid) — 1px hairline at 6% opacity (<= 10% rule) */
 .cm-bg-grid {
   position: absolute;
   inset: 0;
+  opacity: 0.35;
   background-image:
-    linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
-}
-
-/* Digital Noise: Inline SVG data-URI grain at 3.5% opacity (zero external KB) */
-.cm-bg-noise {
-  position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* Monitor Fantasma (CRT Scanlines) at 4% opacity */
-.cm-bg-scanlines {
-  position: absolute;
-  inset: 0;
-  opacity: 0.04;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(248, 250, 252, 0.45) 0px,
-    rgba(248, 250, 252, 0.45) 1px,
-    transparent 1px,
-    transparent 4px
-  );
 }
 
 .cm-global-footer {
@@ -116,13 +90,13 @@ const modeTag = computed(() => fm.value.mode || 'MODE: AXOLOTL')
   align-items: center;
   justify-content: space-between;
   height: 26px;
-  padding: 0 18px;
-  background: rgba(2, 6, 23, 0.88);
-  border-top: 1px solid rgba(248, 250, 252, 0.1);
+  padding: 0 2.75rem;
+  background: #0A0F1E;
+  border-top: 1px solid #1E293B;
   font-family: var(--cm-font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.05em;
-  color: var(--cm-text-secondary);
+  color: #94A3B8;
 }
 
 .cm-status-left,
@@ -133,53 +107,51 @@ const modeTag = computed(() => fm.value.mode || 'MODE: AXOLOTL')
 }
 
 .cm-status-brand {
-  color: var(--cm-cyan-electrico);
+  color: #00E5FF;
   font-weight: 700;
 }
 
 .cm-status-sep {
-  color: var(--cm-text-tertiary);
+  color: #64748B;
 }
 
 .cm-status-mode {
-  color: var(--cm-text-secondary);
+  color: #94A3B8;
 }
 
 .cm-status-meta {
-  color: var(--cm-text-tertiary);
+  color: #64748B;
 }
 
 .cm-status-counter {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border-radius: 3px;
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid rgba(0, 240, 255, 0.25);
-  color: var(--cm-text-secondary);
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  color: #94A3B8;
   font-weight: 700;
 }
 
 .cm-counter-current {
-  color: var(--cm-cyan-electrico);
+  color: #00E5FF;
 }
 
 .cm-counter-slash {
-  color: var(--cm-text-tertiary);
+  color: #64748B;
 }
 
-/* Mandatory Verde Terminal (#05FF00) Fixed Bottom Progress Bar */
 .cm-progress-track {
   width: 100%;
-  height: 3px;
-  background: rgba(5, 255, 0, 0.14);
+  height: 2px;
+  background: rgba(0, 229, 255, 0.14);
 }
 
 .cm-progress-fill {
   height: 100%;
-  background: var(--cm-verde-terminal);
-  box-shadow: 0 0 8px rgba(5, 255, 0, 0.7), 0 0 16px rgba(5, 255, 0, 0.35);
+  background: #00E5FF;
   transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 </style>
