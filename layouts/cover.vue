@@ -34,10 +34,15 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
       </div>
     </header>
 
-    <main class="cm-cover-main">
-      <div class="cm-cover-accent-line" />
-      <div class="cm-cover-slot">
-        <slot />
+    <main class="cm-cover-main" :class="{ 'cm-cover-main--split': !!$slots.media }">
+      <div class="cm-cover-copy">
+        <div class="cm-cover-accent-line" />
+        <div class="cm-cover-slot">
+          <slot />
+        </div>
+      </div>
+      <div v-if="$slots.media" class="cm-cover-media">
+        <slot name="media" />
       </div>
     </main>
 
@@ -104,12 +109,35 @@ const resolvedAuthor = computed(() => props.author || $slidev.configs.author || 
 .cm-cover-main {
   margin-top: auto;
   margin-bottom: auto;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.9rem;
-  max-width: 86%;
+  gap: 0.65rem;
   text-align: left;
+}
+
+.cm-cover-main--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.cm-cover-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.cm-cover-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
 .cm-cover-accent-line {
