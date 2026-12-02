@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Configurar pnpm
         uses: pnpm/action-setup@v6
@@ -135,9 +137,10 @@ jobs:
             exit 0
           fi
 
+          node scripts/generate-release-notes.mjs RELEASE_NOTES.md
+
           gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$TARGET_SHA" \
-            --title "$TAG" \
-            --notes "Paquete publicado en GitHub Packages: \`${PACKAGE_NAME}@${VERSION}\`" \
-            --generate-notes
+            --title "Lanzamiento $TAG" \
+            --notes-file RELEASE_NOTES.md
