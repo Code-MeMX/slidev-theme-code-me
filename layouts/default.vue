@@ -52,7 +52,7 @@ const tabLabel = computed(() => {
 .cm-ide-layout {
   display: flex;
   flex-direction: column;
-  padding-bottom: 28px;
+  padding-bottom: calc(28px + var(--cm-footnote-offset, 0px));
 }
 
 .cm-window-bar {
@@ -111,7 +111,7 @@ const tabLabel = computed(() => {
 .cm-ide-content {
   flex: 1;
   min-height: 0;
-  padding: 1.2rem 2.75rem 2.85rem 2.75rem;
+  padding: 1.2rem 2.75rem var(--cm-content-pb, 1.2rem) 2.75rem;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -134,7 +134,8 @@ const tabLabel = computed(() => {
   text-align: left;
 }
 
-.cm-ide-body :deep(> :last-child) {
+.cm-ide-body :deep(> :last-child),
+.cm-ide-body :deep(> :has(+ .cm-footnote--pinned)) {
   margin-bottom: 0;
 }
 </style>

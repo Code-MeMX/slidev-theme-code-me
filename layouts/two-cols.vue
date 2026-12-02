@@ -66,7 +66,7 @@ const gridCols = computed(() => {
 .cm-two-cols {
   display: flex;
   flex-direction: column;
-  padding-bottom: 28px;
+  padding-bottom: calc(28px + var(--cm-footnote-offset, 0px));
 }
 
 .cm-window-bar {
@@ -127,7 +127,7 @@ const gridCols = computed(() => {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.15rem 2.75rem 2.85rem 2.75rem;
+  padding: 1.15rem 2.75rem var(--cm-content-pb, 1.15rem) 2.75rem;
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -139,8 +139,7 @@ const gridCols = computed(() => {
 }
 
 .cm-two-cols-grid {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
   display: grid;
   gap: 2rem;
   align-items: stretch;
@@ -151,13 +150,14 @@ const gridCols = computed(() => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 0;
   min-width: 0;
   text-align: left;
 }
 
 .cm-col-left :deep(> :last-child),
-.cm-col-right :deep(> :last-child) {
+.cm-col-right :deep(> :last-child),
+.cm-col-left :deep(> :has(+ .cm-footnote--pinned)),
+.cm-col-right :deep(> :has(+ .cm-footnote--pinned)) {
   margin-bottom: 0;
 }
 

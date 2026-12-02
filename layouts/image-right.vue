@@ -51,7 +51,7 @@ withDefaults(defineProps<{
 .cm-img-right {
   display: flex;
   flex-direction: column;
-  padding-bottom: 28px;
+  padding-bottom: calc(28px + var(--cm-footnote-offset, 0px));
 }
 
 .cm-window-bar {
@@ -107,13 +107,18 @@ withDefaults(defineProps<{
   grid-template-columns: 1.05fr 1fr;
   gap: 2.25rem;
   align-items: center;
-  padding: 1.15rem 2.75rem 2.85rem 2.75rem;
+  padding: 1.15rem 2.75rem var(--cm-content-pb, 1.15rem) 2.75rem;
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 .cm-ir-copy {
   text-align: left;
+}
+
+.cm-ir-copy :deep(> :last-child),
+.cm-ir-copy :deep(> :has(+ .cm-footnote--pinned)) {
+  margin-bottom: 0;
 }
 
 .cm-ir-media {

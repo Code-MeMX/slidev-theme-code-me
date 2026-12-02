@@ -29,11 +29,10 @@ withDefaults(defineProps<{
 .cm-blueprint {
   display: flex;
   flex-direction: column;
-  padding: 1.1rem 2.75rem 2.85rem 2.75rem;
+  padding: 1.1rem 2.75rem calc(28px + var(--cm-content-pb, 1.1rem) + var(--cm-footnote-offset, 0px)) 2.75rem;
 }
 
 .cm-bp-frame {
-  position: relative;
   z-index: 2;
   flex: 1;
   min-height: 0;

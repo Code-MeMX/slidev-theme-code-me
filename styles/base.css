@@ -51,6 +51,12 @@ body,
   line-height: 1.6;
   overflow: hidden;
   z-index: 2;
+  --cm-footnote-offset: 0px;
+}
+
+.slidev-layout:has(.cm-footnote--pinned) {
+  --cm-footnote-offset: 40px;
+  --cm-content-pb: 0.85rem;
 }
 
 .slidev-layout.cm-dark {

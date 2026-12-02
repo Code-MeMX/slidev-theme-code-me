@@ -36,11 +36,10 @@ const accentClass = computed(() => {
 .cm-section {
   display: flex;
   align-items: center;
-  padding: 2.5rem 3.5rem 3.5rem 3.5rem;
+  padding: 2.5rem 3.5rem calc(3.5rem + var(--cm-footnote-offset, 0px)) 3.5rem;
 }
 
 .cm-section-inner {
-  position: relative;
   z-index: 2;
   width: 100%;
   max-width: 820px;

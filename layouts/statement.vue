@@ -32,11 +32,10 @@ const accentClass = computed(() => {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.5rem 4rem 3.5rem 4rem;
+  padding: 2.5rem 4rem calc(3.5rem + var(--cm-footnote-offset, 0px)) 4rem;
 }
 
 .cm-stmt-inner {
-  position: relative;
   z-index: 2;
   max-width: 820px;
 }
