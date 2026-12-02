@@ -1,17 +1,25 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+import { computed } from 'vue'
+
+const props = withDefaults(defineProps<{
   module?: string
   accent?: 'cyan' | 'magenta' | 'pink' | 'green'
   showWeave?: boolean
 }>(), {
   module: '// NEXT_MODULE',
-  accent: 'cyan',
+  accent: undefined,
   showWeave: true,
+})
+
+const accentClass = computed(() => {
+  if (!props.accent) return undefined
+  const normalized = props.accent === 'pink' ? 'magenta' : props.accent
+  return `cm-accent-${normalized}`
 })
 </script>
 
 <template>
-  <div class="slidev-layout cm-section" :class="`cm-section--${accent}`">
+  <div class="slidev-layout cm-section" :class="accentClass">
     <div class="cm-section-inner">
       <div class="cm-section-eyebrow">{{ module }}</div>
       <div class="cm-section-content">
@@ -41,15 +49,6 @@ withDefaults(defineProps<{
   text-align: left;
 }
 
-.cm-section--pink .cm-section-inner,
-.cm-section--magenta .cm-section-inner {
-  border-left-color: var(--cm-rosa-ajolote);
-}
-
-.cm-section--green .cm-section-inner {
-  border-left-color: var(--cm-verde-terminal);
-}
-
 .cm-section-eyebrow {
   font-family: var(--cm-font-mono);
   font-size: 0.88rem;
@@ -58,15 +57,6 @@ withDefaults(defineProps<{
   text-transform: uppercase;
   color: var(--cm-accent);
   margin-bottom: 0.65rem;
-}
-
-.cm-section--pink .cm-section-eyebrow,
-.cm-section--magenta .cm-section-eyebrow {
-  color: var(--cm-rosa-ajolote);
-}
-
-.cm-section--green .cm-section-eyebrow {
-  color: var(--cm-verde-terminal);
 }
 
 .cm-section-content :deep(h1) {

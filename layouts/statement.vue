@@ -1,14 +1,22 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+import { computed } from 'vue'
+
+const props = withDefaults(defineProps<{
   eyebrow?: string
   accent?: 'cyan' | 'magenta' | 'pink' | 'green'
 }>(), {
   accent: undefined,
 })
+
+const accentClass = computed(() => {
+  if (!props.accent) return undefined
+  const normalized = props.accent === 'pink' ? 'magenta' : props.accent
+  return `cm-accent-${normalized}`
+})
 </script>
 
 <template>
-  <div class="slidev-layout cm-statement" :class="accent ? `cm-statement--${accent}` : undefined">
+  <div class="slidev-layout cm-statement" :class="accentClass">
     <div class="cm-stmt-inner">
       <div v-if="eyebrow" class="cm-stmt-eyebrow">{{ eyebrow }}</div>
       <div class="cm-stmt-content">
@@ -46,19 +54,6 @@ withDefaults(defineProps<{
   border: 1px solid var(--cm-accent-border);
   border-radius: 4px;
   background: var(--cm-accent-soft);
-}
-
-.cm-statement--pink .cm-stmt-eyebrow,
-.cm-statement--magenta .cm-stmt-eyebrow {
-  color: var(--cm-rosa-ajolote);
-  border-color: var(--cm-dark-magenta-border);
-  background: var(--cm-dark-magenta-soft);
-}
-
-.cm-statement--green .cm-stmt-eyebrow {
-  color: var(--cm-verde-terminal);
-  border-color: var(--cm-dark-green-border);
-  background: var(--cm-dark-green-soft);
 }
 
 .cm-stmt-content :deep(h1) {
