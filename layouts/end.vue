@@ -42,12 +42,17 @@ withDefaults(defineProps<{
   position: relative;
   z-index: 2;
   flex: 1;
+  width: 100%;
+  max-width: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
-  max-width: 780px;
+  gap: 0.7rem;
+}
+
+.cm-end-slot {
+  width: 100%;
 }
 
 .cm-end-slot :deep(h1) {
