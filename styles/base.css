@@ -248,7 +248,7 @@ body,
 }
 
 /* Links — exclude CTA/button anchors */
-.slidev-layout a:not(.cm-cmd-btn):not([class*="cm-btn"]) {
+.slidev-layout a:not(.cm-cmd-btn):not([class*="cm-cmd-btn"]):not([class*="cm-btn"]) {
   color: var(--cm-accent);
   text-decoration: underline;
   text-decoration-color: var(--cm-accent-border);
@@ -259,7 +259,7 @@ body,
   border-radius: 2px;
 }
 
-.slidev-layout a:not(.cm-cmd-btn):not([class*="cm-btn"]):hover {
+.slidev-layout a:not(.cm-cmd-btn):not([class*="cm-cmd-btn"]):not([class*="cm-btn"]):hover {
   text-decoration-color: var(--cm-accent);
   background-color: var(--cm-accent-soft);
 }
@@ -579,7 +579,9 @@ body,
 /* ==========================================================================
    Global Command CTA Buttons (.cm-cmd-btn--primary / .cm-cmd-btn--ghost)
    ========================================================================== */
-.cm-cmd-btn {
+.cm-cmd-btn,
+.cm-cmd-btn--primary,
+.cm-cmd-btn--ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -714,10 +716,19 @@ html.print .slidev-layout .slidev-code-wrapper pre {
   box-shadow: none !important;
 }
 
+/* Strip backdrop filters to prevent Chromium PDF raster artifacts */
+html.print .cm-callout,
+html.print .cm-metric,
+html.print .cm-ide-win {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 /* Strip glow filters */
 html.print .asset-glow-cyan,
 html.print .asset-glow-pink,
-html.print .asset-glow-green {
+html.print .asset-glow-green,
+html.print .cm-bitxo-svg {
   filter: none !important;
 }
 
@@ -777,10 +788,19 @@ html.print .cm-ide-win {
     box-shadow: none !important;
   }
 
+  /* Strip backdrop filters to prevent Chromium PDF raster artifacts */
+  .cm-callout,
+  .cm-metric,
+  .cm-ide-win {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
   /* Strip glow filters */
   .asset-glow-cyan,
   .asset-glow-pink,
-  .asset-glow-green {
+  .asset-glow-green,
+  .cm-bitxo-svg {
     filter: none !important;
   }
 
