@@ -605,6 +605,12 @@ body,
   filter: drop-shadow(0 0 5px #00E676) drop-shadow(0 0 12px rgba(0, 230, 118, 0.45));
 }
 
+.slidev-layout.cm-light .asset-glow-cyan,
+.slidev-layout.cm-light .asset-glow-pink,
+.slidev-layout.cm-light .asset-glow-green {
+  filter: none !important;
+}
+
 /* Subtle RGB Split for Hero Display Elements Only (never legal/dates/body) */
 .cm-hero-glitch {
   text-shadow:
