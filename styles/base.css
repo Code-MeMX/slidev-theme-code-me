@@ -408,31 +408,33 @@ body,
 /* ==========================================================================
    Reusable Bento, Accent, Chip, Callout & Bitxo Stage Utilities
    ========================================================================== */
-.cm-bento {
-  background: var(--cm-surface);
-  color: var(--cm-ink-body);
-  border: 1px solid var(--cm-border-color);
-  border-radius: 0.85rem;
-  padding: 1rem 1.2rem;
-  text-align: left;
-}
+@layer components {
+  .cm-bento {
+    background: var(--cm-surface);
+    color: var(--cm-ink-body);
+    border: 1px solid var(--cm-border-color);
+    border-radius: 0.85rem;
+    padding: 1rem 1.2rem;
+    text-align: left;
+  }
 
-.cm-bento-white {
-  background: #FFFFFF;
-  color: #334155;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.85rem;
-  padding: 1rem 1.2rem;
-  text-align: left;
-}
+  .cm-bento-white {
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.85rem;
+    padding: 1rem 1.2rem;
+    text-align: left;
+  }
 
-.cm-bento-dark {
-  background: #131C31;
-  color: #E2E8F0;
-  border: 1px solid #1E293B;
-  border-radius: 0.85rem;
-  padding: 1rem 1.2rem;
-  text-align: left;
+  .cm-bento-dark {
+    background: #131C31;
+    color: #E2E8F0;
+    border: 1px solid #1E293B;
+    border-radius: 0.85rem;
+    padding: 1rem 1.2rem;
+    text-align: left;
+  }
 }
 
 .cm-bento-l {
@@ -493,12 +495,13 @@ body,
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.15;
-  background: #F8FAFC;
-  color: #334155;
-  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
 }
 
-.cm-chip-accent {
+.cm-chip-accent,
+.cm-chip-light.cm-chip-accent {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -514,12 +517,17 @@ body,
 }
 
 .cm-callout-light {
-  background: #F8FAFC;
-  color: #334155;
-  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--cm-accent-soft);
+  border: 1px solid var(--cm-accent-border);
   border-left: 3px solid var(--cm-accent);
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.85rem 1.15rem;
+  border-radius: 0.6rem;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #0F172A;
   text-align: left;
 }
 
