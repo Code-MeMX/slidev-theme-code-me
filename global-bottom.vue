@@ -146,7 +146,7 @@ const modeTag = computed(() => fm.value.mode || 'MODE: AXOLOTL')
 .cm-progress-track {
   width: 100%;
   height: 2px;
-  background: rgba(0, 229, 255, 0.14);
+  background: rgba(148, 163, 184, 0.18);
 }
 
 .cm-progress-fill {
