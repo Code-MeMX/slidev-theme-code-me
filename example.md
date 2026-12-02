@@ -36,7 +36,7 @@ badge: "LIGHT · CYAN"
 El tema alterna `.cm-dark` y `.cm-light` con acentos calibrados a contraste *WCAG AA* (`--cm-accent`, `--cm-accent-soft`, `--cm-accent-border` y `--cm-accent-ink`).
 
 <div class="grid grid-cols-3 gap-4 mt-4">
-  <div class="cm-bento-white cm-bento-t">
+  <div class="cm-bento p-3.5 cm-bento-t">
     <div class="flex items-center justify-between mb-1.5">
       <span class="font-mono text-xs font-700 cm-accent-text">01 // DARK</span>
       <span class="cm-chip-light">#0A0F1E</span>
@@ -44,15 +44,15 @@ El tema alterna `.cm-dark` y `.cm-light` con acentos calibrados a contraste *WCA
     <p class="!text-sm !mb-0">Superficies <code>#131C31</code>, bordes <code>#1E293B</code> y neones láser.</p>
   </div>
 
-  <div class="cm-bento-white cm-bento-t">
+  <div class="cm-bento p-3.5 cm-bento-t">
     <div class="flex items-center justify-between mb-1.5">
       <span class="font-mono text-xs font-700 cm-accent-text">02 // LIGHT</span>
-      <span class="cm-chip-accent">WCAG AA</span>
+      <span class="cm-chip-light cm-chip-accent">WCAG AA</span>
     </div>
     <p class="!text-sm !mb-0">Lienzo <code>#FFFFFF</code>, superficie <code>#F8FAFC</code> y tintas Slate legibles.</p>
   </div>
 
-  <div class="cm-bento-white cm-bento-t">
+  <div class="cm-bento p-3.5 cm-bento-t">
     <div class="flex items-center justify-between mb-1.5">
       <span class="font-mono text-xs font-700 cm-accent-text">03 // CENTRADO</span>
       <span class="cm-chip-light">TEXT-LEFT</span>
@@ -61,8 +61,9 @@ El tema alterna `.cm-dark` y `.cm-light` con acentos calibrados a contraste *WCA
   </div>
 </div>
 
-<div class="cm-callout-light mt-4 text-sm">
-  <strong>// REGLA VISUAL:</strong> Un solo acento por slide evita fatiga cromática y mejora la legibilidad en proyector y PDF.
+<div class="cm-callout-light mt-4">
+  <strong>// REGLA VISUAL:</strong>
+  <span>Un solo acento por slide evita fatiga cromática y mejora la legibilidad en proyector y PDF.</span>
 </div>
 
 <TermFootnote

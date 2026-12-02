@@ -13,11 +13,11 @@ Tema oficial de presentaciones para **[Slidev](https://sli.dev)** diseñado para
   - Centrado vertical nativo del cuerpo principal conservando `text-left` en contenido, Bento, tablas y diagramas (y centrado completo en `statement` / `end`).
 - **Barra inferior decorativa (`global-bottom.vue`)**:
   - `.cm-status-bar` (`26px`, `#0A0F1E`, borde `#1E293B`, `10.5px`, padding `0 2.75rem`) visible en todos los layouts excepto `cover` y `end` (configurable con `hideStatusBar`).
-  - Pista de progreso `.cm-progress-track` de `2px` en `#00E5FF` sin `box-shadow`.
+  - Pista de progreso `.cm-progress-track` de `2px` con fondo neutro (`rgba(148, 163, 184, 0.18)`) y relleno `#00E5FF` sin `box-shadow`.
 - **Glosario `<TermFootnote />`** (`// GLOSARIO`): posicionado de forma fija a `bottom: 36px` (`8px` despejado sobre la barra inferior de `28px`), sin colisiones con el contenido ni la barra.
 - **Exportación PDF / Impresión (`@media print` y `html.print`)**:
-  - Homologación total de CTAs: `.cm-cmd-btn--primary` y variantes sólidas (`--pink`, `--cyan`, `--green`) adoptan exactamente el mismo estilo *outline* que `.cm-cmd-btn--ghost` (`background: transparent`, `color: var(--cm-accent)`, `border: 1px solid var(--cm-accent-border)`, sin sombras ni transiciones).
-  - Limpieza automática de `box-shadow`, filtros `.asset-glow-*` y `break-inside: avoid` en tablas, `.grid`, tarjetas Bento y callouts.
+  - Homologación total de CTAs: `.cm-cmd-btn--primary` y variantes sólidas (`--pink`, `--cyan`, `--green`) adoptan exactamente el mismo estilo *outline* que `.cm-cmd-btn--ghost` (`background: transparent`, `color: var(--cm-accent)`, `border: 1px solid var(--cm-accent-border)`, sin sombras ni transiciones). También soportan uso *standalone* sin `.cm-cmd-btn`.
+  - Limpieza automática de `box-shadow`, `backdrop-filter` (`.cm-callout`, `.cm-metric`, `.cm-ide-win`), filtros `.asset-glow-*` / `.cm-bitxo-svg` y `break-inside: avoid` en tablas, `.grid`, tarjetas Bento y callouts.
 
 ## Uso rápido
 
@@ -63,24 +63,25 @@ badge: "LIGHT MODE"
 
 ## Clases utilitarias incluidas
 
-- **Bento**: `.cm-bento`, `.cm-bento-white`, `.cm-bento-dark`, `.cm-bento-l` (borde acento izquierdo), `.cm-bento-t` (borde acento superior).
-- **Acento y chips**: `.cm-accent-text`, `.cm-accent-pill`, `.cm-accent-pill-solid`, `.cm-chip-light`, `.cm-chip-accent`, `.cm-callout-light`.
-- **Escenario Bitxo**: `.cm-bitxo-stage-dark`, `.cm-bitxo-stage-light`, `.cm-bitxo-img`.
+- **Bento** (`@layer components`, sobreescribible con utilidades UnoCSS como `p-2.5`–`p-4`): `.cm-bento`, `.cm-bento-white`, `.cm-bento-dark`, `.cm-bento-l` (borde acento izquierdo), `.cm-bento-t` (borde acento superior).
+- **Acento y chips**: `.cm-accent-text`, `.cm-accent-pill`, `.cm-accent-pill-solid`, `.cm-chip-light` (`#FFFFFF` + borde `#CBD5E1`), `.cm-chip-accent` (standalone o combinado `cm-chip-light cm-chip-accent`), `.cm-callout-light` (barra compacta horizontal).
+- **Escenario Bitxo**: `.cm-bitxo-stage-dark` (sin marco + `mix-blend-mode: lighten`), `.cm-bitxo-stage-light` (`#F8FAFC` + `mix-blend-mode: multiply`), `.cm-bitxo-img`.
+- **Tablas Light Mode**: borde `#CBD5E1`, encabezado con `var(--cm-accent-soft)` y filas zebra (`#F8FAFC`).
 
 ## Layouts incluidos
 
 | Layout | Uso | Props / Slots principales |
 | :--- | :--- | :--- |
-| `cover` | Portada Hero con logo `CodeMeLogo` y `PixelWeave` | `background`, `tag`, `author`, `event`, `date`, `showWeave` |
+| `cover` | Portada Hero (ancho completo 100% para 1 o 2 columnas) con `CodeMeLogo` y `PixelWeave` | `background`, `tag`, `author`, `event`, `date`, `showWeave`, `::media::` |
 | `default` | Slide estándar con `.cm-window-bar`, slot opcional `::header::` y cuerpo centrado verticalmente (`text-left`) | `tab`, `badge`, `badgeVariant`, `hideWindowBar`, `::header::` |
 | `two-cols` | Dos columnas con `align-items: stretch`, centrado vertical independiente y divisor adaptable | `tab`, `badge`, `ratio` (`50-50`\|`40-60`\|`60-40`), `divider`, `::header::`, `::right::` |
-| `section` | Separador de módulo con borde acento izquierdo | `module`, `accent`, `showWeave` |
+| `section` | Separador de módulo con borde acento izquierdo adaptable a `.cm-dark` / `.cm-light` | `module`, `accent` (`cyan`\|`magenta`\|`pink`\|`green`), `showWeave` |
 | `code-focus` | Narrativa izquierda + `IdeWindow` derecha (`::code::`) | `tab`, `file`, `status`, `statusText`, `hideWindowBar` |
 | `blueprint` | Marco técnico para diagramas Mermaid y arquitectura | `spec`, `coords` |
 | `image-right` | Narrativa izquierda + imagen con esquinas HUD derecha | `image`, `alt`, `caption`, `tab`, `overlay`, `hideWindowBar` |
-| `statement` | Manifiesto o cifra de alto impacto centrado | `eyebrow`, `accent` |
+| `statement` | Manifiesto o cifra de alto impacto centrado con acento adaptable | `eyebrow`, `accent` (`cyan`\|`magenta`\|`pink`\|`green`) |
 | `quote` | Cita editorial limpia con borde acento izquierdo | `author`, `role`, `tag` |
-| `end` | Cierre centrado con logo oficial, pill de estado y CTAs | `status`, `tagline`, `showWeave` |
+| `end` | Cierre centrado (hasta `920px`, soporta 2 columnas) con logo oficial, pill de estado y CTAs | `status`, `tagline`, `showWeave` |
 
 ### Frontmatter global opcional por slide
 
@@ -95,7 +96,7 @@ badge: "LIGHT MODE"
 - `<CmdButton variant="primary|ghost|pink|cyan|green" href="...">/COMMAND</CmdButton>` — Botón CTA estilo terminal `[ /COMMAND ]`. En impresión (`@media print` y `html.print`), todas las variantes se homologan a estilo *outline* limpio.
 - `<CodeMeLogo variant="master|token|ink" :width="168" compact />` — Logotipo oficial CODE-ME.
 - `<IdeWindow title="app.ts" status="ok|info|warn|error" status-text="200 OK">` — Ventana de código.
-- `<NeonBadge variant="pink|cyan|green|outline-cyan|outline-pink" size="sm|md">` — Etiquetas técnicas.
+- `<NeonBadge variant="accent|pink|cyan|green|outline-cyan|outline-pink" size="sm|md">` — Etiquetas técnicas (`accent` y `outline-cyan` siguen `--cm-accent` en ambos modos).
 - `<CalloutBox type="info|success|warning|danger" title="...">` — Tarjeta destacada con borde semántico.
 - `<MetricCard value="15:1" label="Contraste" hint="..." accent="cyan|pink|green" />` — Tarjeta de métricas.
 - `<BitxoStatus status="ok|thinking|standby">Mensaje</BitxoStatus>` — Indicador de estado de Bitxo.
@@ -107,13 +108,16 @@ Tanto en `@media print` como en el modo de exportación de Slidev (`html.print`)
 
 - Oculta `.cm-progress-track`.
 - Homologa `.cm-cmd-btn--primary`, `.cm-cmd-btn--ghost`, `.cm-cmd-btn--pink`, `.cm-cmd-btn--cyan` y `.cm-cmd-btn--green` al mismo estilo *outline* (`background: transparent`, `color: var(--cm-accent)`, `border: 1px solid var(--cm-accent-border)`, sin `box-shadow` ni `transition`).
-- Elimina `box-shadow` en tarjetas Bento, callouts, citas, tablas, bloques de código y botones; elimina `filter` en `.asset-glow-*`.
+- Elimina `box-shadow` en tarjetas Bento, callouts, citas, tablas, bloques de código y botones; desactiva `backdrop-filter` en `.cm-callout`, `.cm-metric` y `.cm-ide-win`; elimina `filter` en `.asset-glow-*` (también en `.cm-light`) y `.cm-bitxo-svg`.
 - Aplica `break-inside: avoid` en tablas, `.grid`, tarjetas Bento y callouts.
 
-## Scripts
+## Scripts y contribución
 
 ```bash
 pnpm dev            # Preview local con example.md
 pnpm build          # Compila SPA estática en dist/
 pnpm export         # Exporta PDF (requiere playwright-chromium)
+pnpm lint:commits   # Valida Conventional / Atomic Commits
 ```
+
+Consulta [CONTRIBUTING.md](./CONTRIBUTING.md) para las reglas de **Atomic Commits** y generación automática de releases en español.
