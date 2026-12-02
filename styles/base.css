@@ -535,10 +535,10 @@ body,
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #131C31;
-  border: 1px solid #1E293B;
+  background: #0A0F1E;
+  border: none;
   border-radius: 0.9rem;
-  padding: 1rem;
+  padding: 0;
   overflow: hidden;
 }
 
@@ -561,6 +561,14 @@ body,
   border: none;
   border-radius: 0;
   background: transparent;
+}
+
+.cm-bitxo-stage-dark .cm-bitxo-img {
+  mix-blend-mode: lighten;
+}
+
+.cm-bitxo-stage-light .cm-bitxo-img {
+  mix-blend-mode: multiply;
 }
 
 /* ==========================================================================
