@@ -1,0 +1,15 @@
+# <tipo>(<alcance opcional>): <descripción breve en imperativo, máx. 72 caracteres>
+#
+# Tipos permitidos (Conventional Commits):
+#   feat     - Nueva funcionalidad, componente o prop
+#   fix      - Corrección de bug o parche de seguridad
+#   style    - Ajustes visuales, CSS, tokens o formato
+#   refactor - Reestructuración interna sin cambiar API pública
+#   docs     - Cambios en README, example.md o guías
+#   ci       - Flujos de GitHub Actions y releases
+#   chore    - Mantenimiento, hooks o configuración
+#
+# Reglas de Atomic Commits:
+#   - Un solo cambio lógico independiente por commit.
+#   - No mezcles áreas no relacionadas (ej. deps + layouts + ci).
+#   - El código debe compilar (pnpm build) en cada commit.

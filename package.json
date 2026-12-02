@@ -39,7 +39,9 @@
     "dev": "slidev example.md --open",
     "build": "slidev build example.md",
     "export": "slidev export example.md",
-    "screenshot": "slidev export example.md --format png"
+    "screenshot": "slidev export example.md --format png",
+    "prepare": "test -f scripts/setup-hooks.mjs && node scripts/setup-hooks.mjs || true",
+    "lint:commits": "node scripts/check-atomic-commit.mjs --range HEAD~1..HEAD"
   },
   "packageManager": "pnpm@12.25.1",
   "engines": {
