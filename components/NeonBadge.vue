@@ -1,6 +1,6 @@
 <script setup lang="ts">
 withDefaults(defineProps<{
-  variant?: 'pink' | 'cyan' | 'green' | 'outline-cyan' | 'outline-pink'
+  variant?: 'accent' | 'pink' | 'cyan' | 'green' | 'outline-cyan' | 'outline-pink'
   size?: 'sm' | 'md'
 }>(), {
   variant: 'cyan',
@@ -54,10 +54,11 @@ withDefaults(defineProps<{
   color: var(--cm-obsidiana);
 }
 
+.cm-badge--accent,
 .cm-badge--outline-cyan {
-  background: rgba(0, 240, 255, 0.08);
-  color: var(--cm-cyan-electrico);
-  border: 1px solid var(--cm-cyan-electrico);
+  background: var(--cm-accent-soft);
+  color: var(--cm-accent);
+  border: 1px solid var(--cm-accent-border);
 }
 
 .cm-badge--outline-pink {
