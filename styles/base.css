@@ -374,19 +374,24 @@ body,
 /* Clean Light Mode Tables */
 .slidev-layout.cm-light table {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #CBD5E1;
   border-radius: 0.65rem;
 }
 
 .slidev-layout.cm-light thead th {
-  background: #F8FAFC;
+  background: var(--cm-accent-soft);
   color: var(--cm-accent);
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1.5px solid var(--cm-accent-border);
+  font-weight: 800;
 }
 
 .slidev-layout.cm-light tbody td {
   color: #334155;
   border-bottom: 1px solid #E2E8F0;
+}
+
+.slidev-layout.cm-light tbody tr:nth-child(even) td {
+  background: #F8FAFC;
 }
 
 .slidev-layout.cm-light tbody tr:last-child td {
